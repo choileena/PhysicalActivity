@@ -65,6 +65,14 @@ Choi L, Chen KY, Acra SA, Buchowski MS.
 Distributed lag and spline modeling for predicting energy expenditure from 
 accelerometry in youth. J Appl Physiol. 2010 Feb;108(2):314-27.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/couthcommander/PhysicalActivity}
+  \item Report bugs at \url{https://github.com/couthcommander/PhysicalActivity/issues}
+}
+
+}
 \author{
 Leena Choi \email{leena.choi@Vanderbilt.Edu},
 Cole Beck \email{cole.beck@vumc.org},

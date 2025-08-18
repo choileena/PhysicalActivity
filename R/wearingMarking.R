@@ -17,7 +17,9 @@
 #' @param cts The column name for counts. The default is \dQuote{axis1}.
 #' @param streamFrame The size of time interval that the program will look back
 #' or forward if activity is detected; Window 2 described in Choi \emph{et al.}
-#' (2011). The default is the half of the frame.
+#' (2011). The default is the half of the frame.  If set to `30` for minute
+#' level counts, this aligns with the citation of Choi \emph{et al.}, see
+#' \url{https://github.com/dipetkov/actigraph.sleepr/issues/14} for discussion.
 #' @param allowanceFrame The size of time interval that zero counts are allowed;
 #' the artifactual movement interval described in Choi \emph{et al.} (2011).
 #' The default is 2.
