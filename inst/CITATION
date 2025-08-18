@@ -1,0 +1,11 @@
+bibentry(
+  bibtype  = "Article",
+  title = "Validation of accelerometer wear and nonwear time classification algorithm",
+  author = "Choi, Leena and Liu, Zhouwen and Matthews, Charles E and Buchowski, Maciej S",
+  journal = "Medicine and science in sports and exercise",
+  volume = "43",
+  number = "2",
+  pages = "357",
+  year = "2011",
+  doi      ="10.1249/MSS.0b013e3181ed61a3"
+)
