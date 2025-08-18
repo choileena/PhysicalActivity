@@ -1,2 +1,6 @@
 man-roxygen
 NEWS\.md
+^PhysicalActivity\.Rproj$
+^\.Rproj\.user$
+^README\.Rmd$
+^\.github$

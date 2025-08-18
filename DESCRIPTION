@@ -1,6 +1,5 @@
 Package: PhysicalActivity
 Version: 0.2-4
-Date: 2020-12-29
 Title: Process Accelerometer Data for Physical Activity Measurement
 Authors@R:
     c(person(given = "Leena",
@@ -38,5 +37,16 @@ Description: It provides a function "wearingMarking" for classification of monit
     supports importing ActiGraph AGD files with "readActigraph" and "queryActigraph" functions.
 License: GPL (>=3)
 Depends: R (>= 2.10)
-Suggests: RSQLite, DBI, data.table, e1071, keras, randomForest, reticulate, rms
-RoxygenNote: 7.1.1
+Suggests: 
+    RSQLite,
+    DBI,
+    data.table,
+    e1071,
+    keras,
+    randomForest,
+    reticulate,
+    rms,
+    testthat (>= 3.0.0)
+RoxygenNote: 7.3.2
+Encoding: UTF-8
+Config/testthat/edition: 3
