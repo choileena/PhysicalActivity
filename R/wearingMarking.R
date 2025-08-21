@@ -17,12 +17,14 @@
 #' @param cts The column name for counts. The default is \dQuote{axis1}.
 #' @param streamFrame The size of time interval that the program will look back
 #' or forward if activity is detected; Window 2 described in Choi \emph{et al.}
-#' (2011). The default is the half of the frame.
+#' (2011). The default is the half of the frame.  If set to `30` for minute
+#' level counts, this aligns with the citation of Choi \emph{et al.}, see
+#' \url{https://github.com/dipetkov/actigraph.sleepr/issues/14} for discussion.
 #' @param allowanceFrame The size of time interval that zero counts are allowed;
 #' the artifactual movement interval described in Choi \emph{et al.} (2011).
 #' The default is 2.
 #' @param newcolname The column name for classified wear and nonwear status. The
-#' default is \dQuote{wearing}.  After the data is processed, a new field will 
+#' default is \dQuote{wearing}.  After the data is processed, a new field will
 #' be added to the original dataframe. This new field is an indicator for the
 #' wearing (\dQuote{w}) or nowwearing (\dQuote{nw}).
 #' @param getMinuteMarking Return minute data with wear and nonwear
@@ -54,77 +56,80 @@
 #'
 #' ## mark data with 1-min epoch
 #' mydata1m = dataCollapser(dataSec, TS = "TimeStamp", col = "counts", by = 60)
-#' 
+#'
 #' data1m = wearingMarking(dataset = mydata1m,
-#'                        frame = 90, 
+#'                        frame = 90,
 #'                        perMinuteCts = 1,
 #'                        TS = "TimeStamp",
-#'                        cts = "counts", 
-#'                        streamFrame = NULL, 
-#'                        allowanceFrame= 2, 
+#'                        cts = "counts",
+#'                        streamFrame = NULL,
+#'                        allowanceFrame= 2,
 #'                        newcolname = "wearing")
-#' 
+#'
 #' sumVct(data1m, id="dataid")
-#' 
+#'
 #' ## mark data with 1-sec epoch
 #' \dontrun{
 #' data1s = wearingMarking(dataset = dataSec,
-#'                        frame = 90, 
+#'                        frame = 90,
 #'                        perMinuteCts = 60,
 #'                        TS = "TimeStamp",
-#'                        cts = "counts", 
-#'                        streamFrame = NULL, 
-#'                        allowanceFrame= 2, 
+#'                        cts = "counts",
+#'                        streamFrame = NULL,
+#'                        allowanceFrame= 2,
 #'                        newcolname = "wearing",
 #'                        getMinuteMarking = FALSE)
-#' 
+#'
 #' sumVct(data1s, id="dataid")
 #' sumVct(data1s, id="dataid", markingString = "nw")
 #' }
 #' @export
 
-wearingMarking <- function(dataset, 
-                          frame = 90, 
-                          perMinuteCts = 60,
-                          TS = getOption("pa.timeStamp"),
-                          cts = getOption("pa.cts"), 
-                          streamFrame = NULL, 
-                          allowanceFrame= 2, 
-                          newcolname = "wearing",
-                          getMinuteMarking = FALSE,
-                          dayStart = "00:00:00",
-                          tz = "UTC",
-                          ...) {
-    if(perMinuteCts != 1) {
-        #not a minute data run collapse
-        data2 <- dataCollapser(dataset, TS=TS, by = 60, col = cts, ...)
-    } else {
-        data2 <- dataset
-    }
-    data3 <- marking(data2, frame = frame, cts = cts, streamFrame = streamFrame,
-                     allowanceFrame = allowanceFrame, newcolname = newcolname)
+wearingMarking <- function(dataset,
+                           frame = 90,
+                           perMinuteCts = 60,
+                           TS = getOption("pa.timeStamp"),
+                           cts = getOption("pa.cts"),
+                           streamFrame = NULL,
+                           allowanceFrame= 2,
+                           newcolname = "wearing",
+                           getMinuteMarking = FALSE,
+                           dayStart = "00:00:00",
+                           tz = "UTC",
+                           ...) {
+  if (inherits(dataset, "tbl_df")) {
+    dataset <- as.data.frame(dataset)
+  }
+  if(perMinuteCts != 1) {
+    #not a minute data run collapse
+    data2 <- dataCollapser(dataset, TS=TS, by = 60, col = cts, ...)
+  } else {
+    data2 <- dataset
+  }
+  data3 <- marking(data2, frame = frame, cts = cts, streamFrame = streamFrame,
+                   allowanceFrame = allowanceFrame, newcolname = newcolname)
 
-    if(!getMinuteMarking) {
-        data4 <- dataset
-        key1 <- substring(data4[,TS], 1, 16)
-        key2 <- substring(data3[,TS], 1, 16)
-        data4[,newcolname] <- data3[match(key1, key2), newcolname]
-    } else {
-        data4 <- data3
-    }
+  if(!getMinuteMarking) {
+    data4 <- dataset
+    key1 <- substring(data4[,TS], 1, 16)
+    key2 <- substring(data3[,TS], 1, 16)
+    data4[,newcolname] <- data3[match(key1, key2), newcolname]
+  } else {
+    data4 <- data3
+  }
 
-    ts <- data4[,TS]
-    if(!inherits(ts, "POSIXt")) {
-        ts <- as.POSIXct(ts, format = "%Y-%m-%d %H:%M:%S", tz = 'UTC')
-    }
-    # convert time zone if necessary
-    day1 <- ts[1]
-    day2 <- as.POSIXct(as.character(day1), tz=tz)
-    if(difftime(day1, day2, units='secs') != 0) {
-        offset <- difftime(ts, day1, units='secs')
-        ts <- day2 + offset
-    }
-    data4[,TS] <- ts
-    data4[,'weekday'] <- weekdays(ts)
-    markingTime(data4, TS, startTime = dayStart, tz = tz)
+  ts <- data4[,TS]
+  if(!inherits(ts, "POSIXt")) {
+    ts <- as.POSIXct(ts, format = "%Y-%m-%d %H:%M:%S", tz = 'UTC')
+  }
+  # convert time zone if necessary
+  day1 <- ts[1]
+  day2 <- as.POSIXct(as.character(day1), tz=tz)
+  if(difftime(day1, day2, units='secs') != 0) {
+    offset <- difftime(ts, day1, units='secs')
+    ts <- day2 + offset
+  }
+  data4[,TS] <- ts
+  data4[,'weekday'] <- weekdays(ts)
+  markingTime(data4, TS, startTime = dayStart, tz = tz)
 }

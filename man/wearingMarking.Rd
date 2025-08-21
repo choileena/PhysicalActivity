@@ -36,14 +36,16 @@ perMinuteCts = 6; for data with 1-min epoch, set perMinuteCts = 1.}
 
 \item{streamFrame}{The size of time interval that the program will look back
 or forward if activity is detected; Window 2 described in Choi \emph{et al.}
-(2011). The default is the half of the frame.}
+(2011). The default is the half of the frame.  If set to `30` for minute
+level counts, this aligns with the citation of Choi \emph{et al.}, see
+\url{https://github.com/dipetkov/actigraph.sleepr/issues/14} for discussion.}
 
 \item{allowanceFrame}{The size of time interval that zero counts are allowed;
 the artifactual movement interval described in Choi \emph{et al.} (2011).
 The default is 2.}
 
 \item{newcolname}{The column name for classified wear and nonwear status. The
-default is \dQuote{wearing}.  After the data is processed, a new field will 
+default is \dQuote{wearing}.  After the data is processed, a new field will
 be added to the original dataframe. This new field is an indicator for the
 wearing (\dQuote{w}) or nowwearing (\dQuote{nw}).}
 
@@ -84,12 +86,12 @@ data(dataSec)
 mydata1m = dataCollapser(dataSec, TS = "TimeStamp", col = "counts", by = 60)
 
 data1m = wearingMarking(dataset = mydata1m,
-                       frame = 90, 
+                       frame = 90,
                        perMinuteCts = 1,
                        TS = "TimeStamp",
-                       cts = "counts", 
-                       streamFrame = NULL, 
-                       allowanceFrame= 2, 
+                       cts = "counts",
+                       streamFrame = NULL,
+                       allowanceFrame= 2,
                        newcolname = "wearing")
 
 sumVct(data1m, id="dataid")
@@ -97,12 +99,12 @@ sumVct(data1m, id="dataid")
 ## mark data with 1-sec epoch
 \dontrun{
 data1s = wearingMarking(dataset = dataSec,
-                       frame = 90, 
+                       frame = 90,
                        perMinuteCts = 60,
                        TS = "TimeStamp",
-                       cts = "counts", 
-                       streamFrame = NULL, 
-                       allowanceFrame= 2, 
+                       cts = "counts",
+                       streamFrame = NULL,
+                       allowanceFrame= 2,
                        newcolname = "wearing",
                        getMinuteMarking = FALSE)
 

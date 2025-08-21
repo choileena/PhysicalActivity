@@ -1,12 +1,12 @@
 #' Internal functions
-#' 
-#' code{l2df}: convert list to data.frame
 #'
-#' code{convertTZ}: force a new timezone on datetime
+#' \code{l2df}: convert list to data.frame
 #'
-#' code{createTime}: create datetime variable
+#' \code{convertTZ}: force a new timezone on datetime
 #'
-#' code{addDayIndex}: create ID_day variable from timestamp
+#' \code{createTime}: create datetime variable
+#'
+#' \code{addDayIndex}: create ID_day variable from timestamp
 #'
 #' @name pa-internal
 #' @aliases l2df convertTZ createTime addDayIndex
@@ -79,7 +79,7 @@ addDayIndex <- function(df, ...) {
   uids <- unique(orthdf[['.id']])
   ids <- seq_along(uids)
   ix <- match(orthdf[['.id']], uids)
-  orthdf[['ID']] <- ids[ix] 
+  orthdf[['ID']] <- ids[ix]
   id_day <- paste0(orthdf[['ID']], "_", orthdf[['day']])
   orthdf[['ID_day']] <- factor(id_day, levels=unique(id_day)) #Makes split keep order
   orthdf

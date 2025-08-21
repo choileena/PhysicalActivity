@@ -1,0 +1,58 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+# PhysicalActivity
+
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/choileena/PhysicalActivity/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/choileena/PhysicalActivity/actions/workflows/R-CMD-check.yaml)
+[![CRAN status](https://www.r-pkg.org/badges/version/PhysicalActivity)](https://CRAN.R-project.org/package=PhysicalActivity)
+<!-- badges: end -->
+
+The goal of `PhysicalActivity` is to process accelerometer data for physical activity measurement.
+
+## Installation
+
+You can install the development version of `PhysicalActivity` from [GitHub](https://github.com/) with:
+
+``` r
+# install.packages("pak")
+pak::pak("choileena/PhysicalActivity")
+```
+
+## Example
+
+This is a basic example which shows you how to solve a common problem:
+
+```{r example}
+library(PhysicalActivity)
+data(dataSec)
+## mark data with 1-min epoch
+head(dataSec)
+mydata1m = dataCollapser(dataSec, TS = "TimeStamp", col = "counts", by = 60)
+head(mydata1m)
+```
+
+```{r wearmarking}
+data1m = wearingMarking(dataset = mydata1m,
+                       frame = 90, 
+                       perMinuteCts = 1,
+                       TS = "TimeStamp",
+                       cts = "counts", 
+                       streamFrame = NULL, 
+                       allowanceFrame= 2, 
+                       newcolname = "wearing")
+head(data1m)
+sumVct(data1m, id="dataid")
+```

@@ -8,13 +8,13 @@
 \alias{addDayIndex}
 \title{Internal functions}
 \description{
-code{l2df}: convert list to data.frame
+\code{l2df}: convert list to data.frame
 }
 \details{
-code{convertTZ}: force a new timezone on datetime
+\code{convertTZ}: force a new timezone on datetime
 
-code{createTime}: create datetime variable
+\code{createTime}: create datetime variable
 
-code{addDayIndex}: create ID_day variable from timestamp
+\code{addDayIndex}: create ID_day variable from timestamp
 }
 \keyword{internal}
