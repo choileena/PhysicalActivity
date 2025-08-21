@@ -5,7 +5,7 @@
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/couthcommander/PhysicalActivity/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/couthcommander/PhysicalActivity/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/choileena/PhysicalActivity/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/choileena/PhysicalActivity/actions/workflows/R-CMD-check.yaml)
 [![CRAN
 status](https://www.r-pkg.org/badges/version/PhysicalActivity)](https://CRAN.R-project.org/package=PhysicalActivity)
 <!-- badges: end -->
@@ -20,7 +20,7 @@ You can install the development version of `PhysicalActivity` from
 
 ``` r
 # install.packages("pak")
-pak::pak("couthcommander/PhysicalActivity")
+pak::pak("choileena/PhysicalActivity")
 ```
 
 ## Example

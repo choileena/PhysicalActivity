@@ -1,5 +1,9 @@
 # PhysicalActivity 0.2-4
 
+# Version 0.2-5
+
+* muschellij2 offered several improvements (see https://github.com/dipetkov/actigraph.sleepr/issues/14); thank you John!
+
 # Version 0.2-4
 
 * cleaned up for CRAN submission

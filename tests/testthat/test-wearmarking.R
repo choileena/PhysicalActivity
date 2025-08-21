@@ -9,7 +9,6 @@ test_that("wearMarking works", {
     all(diff(mydata1m$TimeStamp) == 1)
   )
 
-
   data1m = wearingMarking(dataset = mydata1m,
                           frame = 90,
                           perMinuteCts = 1,
@@ -18,7 +17,6 @@ test_that("wearMarking works", {
                           streamFrame = NULL,
                           allowanceFrame= 2,
                           newcolname = "wearing")
-  head(data1m)
   testthat::expect_equal(
     sum(data1m$wearing == "w"), 3682L
   )

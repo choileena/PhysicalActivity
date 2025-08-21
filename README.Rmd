@@ -16,7 +16,7 @@ knitr::opts_chunk$set(
 # PhysicalActivity
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/couthcommander/PhysicalActivity/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/couthcommander/PhysicalActivity/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/choileena/PhysicalActivity/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/choileena/PhysicalActivity/actions/workflows/R-CMD-check.yaml)
 [![CRAN status](https://www.r-pkg.org/badges/version/PhysicalActivity)](https://CRAN.R-project.org/package=PhysicalActivity)
 <!-- badges: end -->
 
@@ -28,7 +28,7 @@ You can install the development version of `PhysicalActivity` from [GitHub](http
 
 ``` r
 # install.packages("pak")
-pak::pak("couthcommander/PhysicalActivity")
+pak::pak("choileena/PhysicalActivity")
 ```
 
 ## Example
@@ -44,7 +44,6 @@ mydata1m = dataCollapser(dataSec, TS = "TimeStamp", col = "counts", by = 60)
 head(mydata1m)
 ```
 
-
 ```{r wearmarking}
 data1m = wearingMarking(dataset = mydata1m,
                        frame = 90, 
@@ -57,5 +56,3 @@ data1m = wearingMarking(dataset = mydata1m,
 head(data1m)
 sumVct(data1m, id="dataid")
 ```
-
-

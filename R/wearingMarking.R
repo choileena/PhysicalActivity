@@ -98,7 +98,7 @@ wearingMarking <- function(dataset,
                            tz = "UTC",
                            ...) {
   if (inherits(dataset, "tbl_df")) {
-    dataset = as.data.frame(dataset)
+    dataset <- as.data.frame(dataset)
   }
   if(perMinuteCts != 1) {
     #not a minute data run collapse
