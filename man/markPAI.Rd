@@ -53,5 +53,5 @@ Am J Clin Nutr. 2016 Nov;104(5):1424-1432.
 }
 \author{
 Cole Beck \email{cole.beck@vumc.org},
-Leena Choi \email{leena.choi@Vanderbilt.Edu}
+Leena Choi \email{naturechoi@gmail.com}
 }

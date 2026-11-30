@@ -68,19 +68,19 @@ accelerometry in youth. J Appl Physiol. 2010 Feb;108(2):314-27.
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/couthcommander/PhysicalActivity}
-  \item Report bugs at \url{https://github.com/couthcommander/PhysicalActivity/issues}
+  \item \url{https://github.com/choileena/PhysicalActivity}
+  \item Report bugs at \url{https://github.com/choileena/PhysicalActivity/issues}
 }
 
 }
 \author{
-Leena Choi \email{leena.choi@Vanderbilt.Edu},
+Leena Choi \email{naturechoi@gmail.com},
 Cole Beck \email{cole.beck@vumc.org},
 Zhouwen Liu \email{zhouwen.liu@vumc.org},
 Charles E. Matthews \email{Charles.Matthews2@nih.gov}, and
 Maciej S. Buchowski \email{maciej.buchowski@Vanderbilt.Edu}
 
-Maintainer: Leena Choi \email{leena.choi@Vanderbilt.Edu}
+Maintainer: Leena Choi \email{naturechoi@gmail.com}
 }
 \concept{accelerometer data process}
 \concept{mail delivery day classification}

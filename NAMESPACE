@@ -15,15 +15,19 @@ export(readCountsData)
 export(sumVct)
 export(summaryData)
 export(wearingMarking)
-importFrom(graphics,abline)
-importFrom(graphics,mtext)
-importFrom(graphics,plot)
-importFrom(graphics,text)
-importFrom(stats,predict)
-importFrom(stats,pt)
-importFrom(stats,qnorm)
-importFrom(stats,qt)
-importFrom(stats,quantile)
-importFrom(stats,sd)
-importFrom(stats,var)
+importFrom(graphics,
+  abline,
+  mtext,
+  plot,
+  text
+)
+importFrom(stats,
+  predict,
+  pt,
+  qnorm,
+  qt,
+  quantile,
+  sd,
+  var
+)
 importFrom(utils,getFromNamespace)

@@ -1,11 +1,11 @@
 Package: PhysicalActivity
-Version: 0.2-5
+Version: 0.2-6
 Title: Process Accelerometer Data for Physical Activity Measurement
 Authors@R:
     c(person(given = "Leena",
              family = "Choi",
              role = c("aut", "cre"),
-             email = "leena.choi@Vanderbilt.Edu",
+             email = "naturechoi@gmail.com",
              comment = c(ORCID = "0000-0002-2544-7090")),
       person(given = "Cole",
              family = "Beck",
@@ -47,8 +47,8 @@ Suggests:
     reticulate,
     rms,
     testthat (>= 3.0.0)
-RoxygenNote: 7.3.2
 Encoding: UTF-8
 Config/testthat/edition: 3
 URL: https://github.com/choileena/PhysicalActivity
 BugReports: https://github.com/choileena/PhysicalActivity/issues
+Config/roxygen2/version: 8.1.0

@@ -88,5 +88,5 @@ plotData(data=wm, summary = sumdat)
 \code{\link{wearingMarking}}, \code{\link{sumVct}}, \code{\link{summaryData}}
 }
 \author{
-Leena Choi \email{leena.choi@Vanderbilt.Edu}
+Leena Choi \email{naturechoi@gmail.com}
 }

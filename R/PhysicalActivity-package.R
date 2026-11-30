@@ -34,13 +34,13 @@
 #'
 #' @docType package
 #'
-#' @author Leena Choi \email{leena.choi@@Vanderbilt.Edu},
+#' @author Leena Choi \email{naturechoi@@gmail.com},
 #' Cole Beck \email{cole.beck@@vumc.org},
 #' Zhouwen Liu \email{zhouwen.liu@@vumc.org},
 #' Charles E. Matthews \email{Charles.Matthews2@@nih.gov}, and
 #' Maciej S. Buchowski \email{maciej.buchowski@@Vanderbilt.Edu}
 #'
-#' Maintainer: Leena Choi \email{leena.choi@@Vanderbilt.Edu}
+#' Maintainer: Leena Choi \email{naturechoi@@gmail.com}
 #'
 #' @references Choi L, Liu Z, Matthews CE, Buchowski MS. 
 #' Validation of accelerometer wear and nonwear time classification algorithm.

@@ -64,7 +64,7 @@ Med Sci Sports Exerc. 2011 Feb;43(2):357-64.
 \code{\link{wearingMarking}}, \code{\link{summaryData}}
 }
 \author{
-Leena Choi \email{leena.choi@Vanderbilt.Edu},
+Leena Choi \email{naturechoi@gmail.com},
 Cole Beck \email{cole.beck@vumc.org},
 Zhouwen Liu \email{zhouwen.liu@vumc.org},
 Charles E. Matthews \email{Charles.Matthews2@nih.gov}, and

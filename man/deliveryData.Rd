@@ -26,6 +26,6 @@ data(deliveryData)
 }
 \author{
 Cole Beck \email{cole.beck@vumc.org},
-Leena Choi \email{leena.choi@Vanderbilt.Edu}
+Leena Choi \email{naturechoi@gmail.com}
 }
 \keyword{datasets}

@@ -124,5 +124,5 @@ Med Sci Sports Exerc. 2011 Feb;43(2):357-64.
 }
 \author{
 Cole Beck \email{cole.beck@vumc.org},
-Leena Choi \email{leena.choi@Vanderbilt.Edu}
+Leena Choi \email{naturechoi@gmail.com}
 }

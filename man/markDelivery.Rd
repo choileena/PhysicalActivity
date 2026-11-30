@@ -69,5 +69,5 @@ markDelivery(wm, method='sd')
 }
 \author{
 Cole Beck \email{cole.beck@vumc.org},
-Leena Choi \email{leena.choi@Vanderbilt.Edu}
+Leena Choi \email{naturechoi@gmail.com}
 }

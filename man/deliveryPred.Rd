@@ -44,5 +44,5 @@ predictions <- deliveryPred(df = deliveryData, model = "GLM")
 \author{
 Ryan Moore \email{ryan.moore@vumc.org},
 Cole Beck \email{cole.beck@vumc.org}, and
-Leena Choi \email{leena.choi@Vanderbilt.Edu}
+Leena Choi \email{naturechoi@gmail.com}
 }
